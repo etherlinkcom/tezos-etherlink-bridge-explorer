@@ -4,27 +4,11 @@ import { transactionDetailsStore } from '@/stores/transactionDetailsStore';
 import { TezosTransaction } from '@/stores/tezosTransactionStore';
 import { GraphQLResponse } from '@/types/tezosTransaction';
 import { DiscordSupportSteps, DiscordSupportButton } from './DiscordSupport';
-import { triggerFastWithdrawalIncident, FastWithdrawalTransactionData } from '@/app/actions/pagerDuty';
 
 export const FastWithdrawalGuidance = observer(() => {
   const transaction: TezosTransaction<GraphQLResponse> | null = transactionDetailsStore.selectedTransaction;
   
   if (!transaction) return null;
-
-  const handleFastWithdrawalDiscordClick = async (): Promise<void> => {
-    if (transaction.l2TxHash) {
-      const transactionData: FastWithdrawalTransactionData = {
-        l2TxHash: transaction.l2TxHash,
-        l1TxHash: transaction.l1TxHash,
-        status: transaction.status,
-        symbol: transaction.symbol,
-        l2Block: transaction.l2Block,
-        l1Block: transaction.l1Block,
-        submittedDate: transaction.submittedDate,
-      };
-      triggerFastWithdrawalIncident(transactionData);
-    }
-  };
 
   return (
     <Box sx={{ mb: 2 }}>
@@ -36,7 +20,7 @@ export const FastWithdrawalGuidance = observer(() => {
       <Box component="ol" sx={{ m: 0, pl: 2.5, mb: 2.5, '& > li': { mb: 1.5 } }}>
         <DiscordSupportSteps />
       </Box>
-      <DiscordSupportButton onClick={handleFastWithdrawalDiscordClick} />
+      <DiscordSupportButton />
     </Box>
   );
 });
