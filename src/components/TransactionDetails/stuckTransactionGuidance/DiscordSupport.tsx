@@ -17,9 +17,8 @@ export const DiscordSupportSteps = (): React.ReactNode => (
   </>
 );
 
-export const DiscordSupportButton = ({ onClick }: { onClick?: () => Promise<void> }): React.ReactNode => {
+export const DiscordSupportButton = (): React.ReactNode => {
   const handleClick = (): void => {
-    onClick?.();
     window.open(DISCORD_SUPPORT_URL, '_blank', 'noopener,noreferrer');
   };
 
