@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trilitech/service-catalog/main/schema/catalog-info.schema.json
+# Service catalog entry (RFC-26061). Bridge Explorer: a Next.js site on Vercel
+# (project tezos-etherlink-bridge-explorer), deployed by Vercel from main.
+# It reads bridge data from the bridge indexers' GraphQL APIs; the indexers are
+# not in this repository.
+# PagerDuty: the bridge.explorer.etherlink.com uptime alert (gcp-alerts-infra) pages
+# Internal Infra Monitoring.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  # Named as the Vercel project.
+  name: tezos-etherlink-bridge-explorer
+  title: Tezos-Etherlink Bridge Explorer
+  description: Public site to look up deposits and withdrawals between Tezos and Etherlink, with help for stuck transactions.
+  annotations:
+    github.com/project-slug: etherlinkcom/tezos-etherlink-bridge-explorer
+    tezos.com/slack-channel: "#app-blockchain-infrastructure"
+    pagerduty.com/service-id: PUI0Q6G # Internal Infra Monitoring
+    tezos.com/area: bridges-and-settlement-services
+    # Tier 3: if it is down, users cannot look up or recover stuck bridge transactions, but bridging itself still works.
+    tezos.com/tier: "3"
+  links:
+    - type: runbook
+      title: Runbook (INFRA-BRIDGE-EXP-001)
+      url: https://app.notion.com/p/43db402b7f6081fa9dc7f11c4ece4c54
+    # No dashboard yet.
+    # No Bridge Explorer view yet, so this is the whole database.
+    - type: postmortems
+      title: Postmortems (Notion, all services)
+      url: https://app.notion.com/p/42fb402b7f6081018c20c537b8e4a631
+    - type: alerts
+      title: Uptime alert (gcp-alerts-infra)
+      url: https://github.com/trilitech/gcp-alerts-infra/blob/main/uptime.tf
+    - type: ci
+      title: Vercel deployments
+      url: https://vercel.com/etherlink-team-opl-abs/tezos-etherlink-bridge-explorer/deployments
+spec:
+  type: website
+  lifecycle: production
+  owner: group:blockchain-infra
+  deployments:
+    # https://bridge.explorer.etherlink.com. One deployment serves mainnet, shadownet and
+    # previewnet (chosen in the site), so no single network is given.
+    - provider: vercel
+      environment: production
+      account: etherlink-team-opl-abs
+      region: global
+      runtime: serverless
+      console: https://vercel.com/etherlink-team-opl-abs/tezos-etherlink-bridge-explorer
